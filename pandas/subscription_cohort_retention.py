@@ -1,7 +1,7 @@
-Project Scenario:
-You are a product analyst at a subscription SaaS company tracking monthly user retention. 
-Leadership wants a cohort retention matrix showing what percentage of users 
-who signed up in a given month (Cohort_Month) stayed active in subsequent months (Months_Since_Signup), plus month-over-month active user growth.
+# Project Scenario:
+# You are a product analyst at a subscription SaaS company tracking monthly user retention. 
+# Leadership wants a cohort retention matrix showing what percentage of users 
+# who signed up in a given month (Cohort_Month) stayed active in subsequent months (Months_Since_Signup), plus month-over-month active user growth.
 
 import pandas as pd
 
