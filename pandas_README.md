@@ -19,3 +19,4 @@ A progressive collection of real-world data wrangling, time-series, and analytic
 | **13** | Checkout A/B Test & Conversion Funnel | `pd.crosstab()`, `normalize='index'`, named `.agg()` | [ab_test_conversion_funnel.py](./pandas/ab_test_conversion_funnel.py) |
 | **14** | Cold-Storage Telemetry As-Of Time Joins | `.interpolate()`, `pd.merge_asof()`, `Timedelta` | [sensor_telemetry_asof_merge.py](./pandas/sensor_telemetry_asof_merge.py) |
 | **15** | Stock Portfolio Rolling Volatility & EWM | `.pct_change()`, `.rolling()`, `.ewm()` | [financial_portfolio_rolling_ewm.py](./pandas/financial_portfolio_rolling_ewm.py) |
+| *16* | High-Frequency Retail Anomaly & Margin Optimization | `df.eval()`, `.query()`, `.clip()`, `pd.cut()` | [retail_margin_anomaly_eval.py](pandas/retail_margin_anomaly_eval.py) |
