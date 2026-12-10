@@ -20,3 +20,4 @@ A progressive collection of real-world scientific computing, signal processing, 
 | **14** | Missing Sensor Recovery & IQR Outlier Winsorization | `np.isnan()`, `np.nanmedian()`, `np.where()`, IQR `np.clip()` | [nan_outlier_imputation.py](./numpy/nan_outlier_imputation.py) |
 | **15** | Pure-NumPy 2-Layer Neural Network Forward Pass | `@`, ReLU (`np.maximum`), stable Softmax, Cross-Entropy loss | [numpy_neural_network_forward.py](./numpy/numpy_neural_network_forward.py) |
 | **Bonus** | Sensor Array Calibration & Offset Normalization | Array calibration, offset correction, vectorized scaling | [sensor_array_calibration.py](./numpy/sensor_array_calibration.py) |
+| *16* | Pure-NumPy Logistic Regression & Gradient Descent Engine | Vectorized Sigmoid, Binary Cross-Entropy, `.T` gradients, `np.clip()` | [logistic_regression_gradient_descent.py](numpy/logistic_regression_gradient_descent.py) |
