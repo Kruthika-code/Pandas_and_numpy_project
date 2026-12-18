@@ -1,4 +1,4 @@
-# 🐼 Pandas 30-Level Project Track 
+# 🐼 Pandas Project Track 
 
 A progressive collection of real-world data wrangling, time-series, and analytics projects built with **Pandas**. Click any project title below to open the code directly.
 
