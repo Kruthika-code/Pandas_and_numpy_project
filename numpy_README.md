@@ -19,5 +19,10 @@ A progressive collection of real-world scientific computing, signal processing, 
 | **13** | Customer Spend Distribution & Quantile Binning | `np.digitize()`, `np.bincount(weights=...)`, `np.histogram()` | [histogram_binning_digitize.py](./numpy/histogram_binning_digitize.py) |
 | **14** | Missing Sensor Recovery & IQR Outlier Winsorization | `np.isnan()`, `np.nanmedian()`, `np.where()`, IQR `np.clip()` | [nan_outlier_imputation.py](./numpy/nan_outlier_imputation.py) |
 | **15** | Pure-NumPy 2-Layer Neural Network Forward Pass | `@`, ReLU (`np.maximum`), stable Softmax, Cross-Entropy loss | [numpy_neural_network_forward.py](./numpy/numpy_neural_network_forward.py) |
-| **Bonus** | Sensor Array Calibration & Offset Normalization | Array calibration, offset correction, vectorized scaling | [sensor_array_calibration.py](./numpy/sensor_array_calibration.py) |
-| *16* | Pure-NumPy Logistic Regression & Gradient Descent Engine | Vectorized Sigmoid, Binary Cross-Entropy, `.T` gradients, `np.clip()` | [logistic_regression_gradient_descent.py](numpy/logistic_regression_gradient_descent.py) |
+| **16** | Sensor Array Calibration & Offset Normalization | Array calibration, offset correction, vectorized scaling | [sensor_array_calibration.py](./numpy/sensor_array_calibration.py) |
+| **17** | Pure-NumPy Logistic Regression & Gradient Descent Engine | Vectorized Sigmoid, Binary Cross-Entropy, `.T` gradients, `np.clip()` | [logistic_regression_gradient_descent.py](numpy/logistic_regression_gradient_descent.py) |
+| **18** | Retail Sales & Profit Optimizer | `np.nanmean()`, `np.where()`, `np.isnan()`, `np.sum()`, `np.mean()`, `np.argmax()` | [smart_retail_sales_optimizer.py](./numpy/smart_retail_sales_optimizer.py) |
+| **19** | Student Exam Score & Grade Curve Analyzer | `np.mean()`, `np.where()`, `np.clip()`, `np.argmax()` | [student_exam_grade_analyzer.py](./numpy/student_exam_grade_analyzer.py) |
+| **20** | Stock Portfolio Return & Volatility Analyzer | `@` (dot product), `np.mean()`, `np.std()`, `np.cumprod()` | [stock_portfolio_risk_analyzer.py](./numpy/stock_portfolio_risk_analyzer.py) |
+| **21** | Warehouse Inventory & Reorder Alert System | `np.maximum()`, `@` (dot product), `np.sum()` | [warehouse_inventory_demand_tracker.py](./numpy/warehouse_inventory_demand_tracker.py) |
+| **22** | Weekly Fitness Step & Calorie Burn Tracker | `np.sum()`, `np.mean()`, `np.argmax()`, boolean masking (`>=`) | [fitness_step_goal_tracker.py](./numpy/fitness_step_goal_tracker.py) |
