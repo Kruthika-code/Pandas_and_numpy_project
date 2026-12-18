@@ -1,4 +1,4 @@
-# 🔢 NumPy 30-Level Project Track (Levels 1–15 + Calibration Lab)
+# 🔢 NumPy Project Track 
 
 A progressive collection of real-world scientific computing, signal processing, linear algebra, and machine learning projects built with **NumPy**. Click any file link below to open the code directly.
 
