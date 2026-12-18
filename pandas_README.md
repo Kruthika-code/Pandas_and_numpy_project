@@ -19,4 +19,9 @@ A progressive collection of real-world data wrangling, time-series, and analytic
 | **13** | Checkout A/B Test & Conversion Funnel | `pd.crosstab()`, `normalize='index'`, named `.agg()` | [ab_test_conversion_funnel.py](./pandas/ab_test_conversion_funnel.py) |
 | **14** | Cold-Storage Telemetry As-Of Time Joins | `.interpolate()`, `pd.merge_asof()`, `Timedelta` | [sensor_telemetry_asof_merge.py](./pandas/sensor_telemetry_asof_merge.py) |
 | **15** | Stock Portfolio Rolling Volatility & EWM | `.pct_change()`, `.rolling()`, `.ewm()` | [financial_portfolio_rolling_ewm.py](./pandas/financial_portfolio_rolling_ewm.py) |
-| *16* | High-Frequency Retail Anomaly & Margin Optimization | `df.eval()`, `.query()`, `.clip()`, `pd.cut()` | [retail_margin_anomaly_eval.py](pandas/retail_margin_anomaly_eval.py) |
+| **16** | High-Frequency Retail Anomaly & Margin Optimization | `df.eval()`, `.query()`, `.clip()`, `pd.cut()` | [retail_margin_anomaly_eval.py](pandas/retail_margin_anomaly_eval.py) |
+| **17** | Employee Attendance & Overtime Payroll Tracker | `groupby().transform()`, `fillna()`, `clip()`, `groupby().agg()`, `reset_index()` | [employee_attendance_overtime_tracker.py](./pandas/employee_attendance_overtime_tracker.py) |
+| **18** | E-Commerce Customer Order & Churn Risk Analyzer | boolean filtering, `apply()` with `lambda`, `groupby().agg()`, `idxmax()`, `sort_values()` | [ecommerce_customer_order_analyzer.py](./pandas/ecommerce_customer_order_analyzer.py) |
+| **19** | Hospital Patient Wait Time & Discharge Analyzer | `pd.to_datetime()`, `.dt.total_seconds()`, `apply()`, `groupby().agg()`, `idxmax()` | [hospital_patient_wait_time_analyzer.py](./pandas/hospital_patient_wait_time_analyzer.py) |
+| **20** | Movie Ratings & Streaming Platform Analyzer | column arithmetic, boolean filtering, `sort_values()`, `groupby().agg()`, `idxmax()` | [movie_ratings_streaming_analyzer.py](./pandas/movie_ratings_streaming_analyzer.py) |
+| **21** | Personal Expense & Monthly Budget Variance Tracker | `groupby().agg()`, `pd.merge()`, `apply()` with `lambda`, `sum()`, `idxmax()` | [personal_expense_budget_tracker.py](./pandas/personal_expense_budget_tracker.py) |
