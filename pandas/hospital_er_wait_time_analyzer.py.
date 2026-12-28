@@ -1,0 +1,87 @@
+import pandas as pd
+
+data = {
+    "patient_id": ["P01", "P02", "P03", "P04", "P05", "P06", "P07", "P08", "P09", "P10", "P11", "P12"],
+    "department": [
+        "Cardiology", "Orthopedics", "General ER", "Cardiology",
+        "Pediatrics", "General ER", "Orthopedics", "Cardiology",
+        "General ER", "Pediatrics", "Orthopedics", "General ER"
+    ],
+    "triage_level": [
+        "Critical", "Standard", "Urgent", "Critical",
+        "Urgent", "Standard", "Urgent", "Urgent",
+        "Standard", "Critical", "Standard", "Urgent"
+    ],
+    "arrival_time": [
+        "2026-12-20 08:10", "2026-12-20 08:25", "2026-12-20 08:40", "2026-12-20 09:05",
+        "2026-12-20 09:15", "2026-12-20 09:30", "2026-12-20 10:00", "2026-12-20 10:15",
+        "2026-12-20 10:20", "2026-12-20 10:45", "2026-12-20 11:00", "2026-12-20 11:20"
+    ],
+    "seen_time": [
+        "2026-12-20 08:18", "2026-12-20 09:20", "2026-12-20 09:05", "2026-12-20 09:22",
+        "2026-12-20 09:35", "2026-12-20 10:45", "2026-12-20 10:35", "2026-12-20 10:32",
+        "2026-12-20 11:10", "2026-12-20 10:52", "2026-12-20 11:50", "2026-12-20 11:55"
+    ],
+    "discharge_time": [
+        "2026-12-20 11:30", "2026-12-20 11:10", "2026-12-20 11:00", "2026-12-20 13:15",
+        "2026-12-20 11:20", "2026-12-20 12:30", "2026-12-20 12:45", "2026-12-20 12:50",
+        "2026-12-20 12:40", "2026-12-20 14:00", "2026-12-20 13:30", "2026-12-20 13:50"
+    ],
+    "outcome": [
+        "Admitted", "Discharged", "Discharged", "Admitted",
+        "Discharged", "Discharged", "Admitted", "Admitted",
+        "Discharged", "Admitted", "Discharged", "Discharged"
+    ]
+}
+
+df = pd.DataFrame(data)
+
+for col in ["arrival_time", "seen_time", "discharge_time"]:
+    df[col] = pd.to_datetime(df[col])
+
+df["wait_mins"] = (df["seen_time"] - df["arrival_time"]).dt.total_seconds() / 60
+df["total_stay_mins"] = (df["discharge_time"] - df["arrival_time"]).dt.total_seconds() / 60
+df["arrival_hour"] = df["arrival_time"].dt.hour
+
+sla_targets = {"Critical": 10, "Urgent": 30, "Standard": 60}
+df["target_wait_mins"] = df["triage_level"].map(sla_targets)
+df["sla_breached"] = df["wait_mins"] > df["target_wait_mins"]
+
+dept_summary = df.groupby("department").agg(
+    patients=("patient_id", "count"),
+    avg_wait_mins=("wait_mins", "mean"),
+    max_wait_mins=("wait_mins", "max"),
+    avg_stay_mins=("total_stay_mins", "mean"),
+    sla_breach_pct=("sla_breached", lambda x: (x.mean() * 100).round(2))
+).reset_index()
+
+dept_summary["avg_wait_mins"] = dept_summary["avg_wait_mins"].round(1)
+dept_summary["avg_stay_mins"] = dept_summary["avg_stay_mins"].round(1)
+dept_summary = dept_summary.sort_values(by="avg_wait_mins", ascending=False).reset_index(drop=True)
+
+hourly_load = df.groupby("arrival_hour").agg(
+    arrivals=("patient_id", "count"),
+    avg_wait_mins=("wait_mins", "mean"),
+    breaches=("sla_breached", "sum")
+).reset_index()
+hourly_load["avg_wait_mins"] = hourly_load["avg_wait_mins"].round(1)
+
+triage_summary = df.groupby("triage_level").agg(
+    patients=("patient_id", "count"),
+    avg_wait_mins=("wait_mins", "mean"),
+    sla_breach_pct=("sla_breached", lambda x: (x.mean() * 100).round(2)),
+    admitted_rate_pct=("outcome", lambda x: ((x == "Admitted").mean() * 100).round(2))
+).reset_index()
+triage_summary["avg_wait_mins"] = triage_summary["avg_wait_mins"].round(1)
+
+print("Patient Wait Time Details:")
+print(df[["patient_id", "department", "triage_level", "wait_mins", "target_wait_mins", "sla_breached", "total_stay_mins"]])
+
+print("\nDepartment Load & SLA Summary:")
+print(dept_summary)
+
+print("\nHourly ER Arrival Load:")
+print(hourly_load)
+
+print("\nTriage Severity Summary:")
+print(triage_summary)
