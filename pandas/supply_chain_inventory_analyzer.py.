@@ -1,0 +1,76 @@
+import pandas as pd
+import numpy as np
+
+data = {
+    "sku_id": ["SKU01", "SKU02", "SKU03", "SKU04", "SKU05", "SKU06", "SKU07", "SKU08", "SKU09", "SKU10"],
+    "product": [
+        "Wireless Mouse", "USB-C Hub", "Mechanical Keyboard", "Monitor Stand", "Laptop Sleeve",
+        "HDMI Cable", "Webcam 1080p", "Desk Lamp", "Cooling Pad", "Bluetooth Speaker"
+    ],
+    "category": [
+        "Accessories", "Accessories", "Peripherals", "Furniture", "Accessories",
+        "Accessories", "Peripherals", "Furniture", "Accessories", "Audio"
+    ],
+    "warehouse": ["Bengaluru", "Bengaluru", "Mumbai", "Mumbai", "Delhi", "Delhi", "Bengaluru", "Mumbai", "Delhi", "Bengaluru"],
+    "stock_on_hand": [45, 18, 120, 12, 85, 25, 14, 60, 150, 22],
+    "avg_daily_sales": [8.0, 4.5, 5.0, 2.0, 3.0, 7.0, 3.5, 2.5, 4.0, 5.5],
+    "supplier_lead_days": [7, 10, 14, 12, 8, 5, 10, 9, 10, 8],
+    "unit_cost": [450, 900, 2200, 1100, 600, 250, 1800, 750, 850, 1500]
+}
+
+df = pd.DataFrame(data)
+
+df["days_of_supply"] = (df["stock_on_hand"] / df["avg_daily_sales"]).round(1)
+df["inventory_value"] = df["stock_on_hand"] * df["unit_cost"]
+df["annual_cogs"] = df["avg_daily_sales"] * 365 * df["unit_cost"]
+df["inventory_turnover"] = np.where(
+    df["inventory_value"] > 0,
+    (df["annual_cogs"] / df["inventory_value"]).round(2),
+    0
+)
+
+conditions = [
+    df["days_of_supply"] < df["supplier_lead_days"],
+    df["days_of_supply"] <= df["supplier_lead_days"] + 7
+]
+choices = ["Critical", "Reorder Soon"]
+df["stock_status"] = np.select(conditions, choices, default="Healthy")
+
+target_stock_days = 30 + df["supplier_lead_days"]
+df["target_stock"] = np.ceil(df["avg_daily_sales"] * target_stock_days).astype(int)
+df["reorder_qty"] = (df["target_stock"] - df["stock_on_hand"]).clip(lower=0)
+df["reorder_cost"] = df["reorder_qty"] * df["unit_cost"]
+
+df["needs_reorder"] = df["stock_status"].isin(["Critical", "Reorder Soon"])
+
+warehouse_summary = df.groupby("warehouse").agg(
+    total_skus=("sku_id", "count"),
+    total_inventory_value=("inventory_value", "sum"),
+    avg_turnover=("inventory_turnover", "mean"),
+    at_risk_skus=("needs_reorder", "sum"),
+    total_reorder_cost=("reorder_cost", "sum")
+).reset_index()
+warehouse_summary["avg_turnover"] = warehouse_summary["avg_turnover"].round(2)
+
+category_summary = df.groupby("category").agg(
+    total_skus=("sku_id", "count"),
+    avg_days_of_supply=("days_of_supply", "mean"),
+    avg_turnover=("inventory_turnover", "mean"),
+    critical_skus=("stock_status", lambda x: (x == "Critical").sum())
+).reset_index()
+category_summary["avg_days_of_supply"] = category_summary["avg_days_of_supply"].round(1)
+category_summary["avg_turnover"] = category_summary["avg_turnover"].round(2)
+
+reorder_list = df[df["needs_reorder"]].sort_values(by="days_of_supply", ascending=True).reset_index(drop=True)
+
+print("SKU Inventory & Turnover Analysis:")
+print(df[["sku_id", "product", "warehouse", "days_of_supply", "supplier_lead_days", "inventory_turnover", "stock_status"]])
+
+print("\nPriority Reorder Action List:")
+print(reorder_list[["sku_id", "product", "warehouse", "stock_status", "days_of_supply", "reorder_qty", "reorder_cost"]])
+
+print("\nWarehouse Summary:")
+print(warehouse_summary)
+
+print("\nCategory Summary:")
+print(category_summary)
