@@ -1,0 +1,22 @@
+import numpy as np
+
+rng = np.random.default_rng(42)
+sample_sizes = np.array([1_000, 10_000, 100_000, 1_000_000])
+
+estimates = np.zeros(len(sample_sizes))
+errors = np.zeros(len(sample_sizes))
+
+for i, n in enumerate(sample_sizes):
+    points = rng.uniform(-1.0, 1.0, size=(n, 2))
+    distances_sq = np.sum(points ** 2, axis=1)
+    inside_circle = distances_sq <= 1.0
+    pi_est = 4.0 * np.mean(inside_circle)
+    estimates[i] = pi_est
+    errors[i] = np.abs(pi_est - np.pi)
+
+print(f"True value of pi: {np.pi:.6f}\n")
+for n, est, err in zip(sample_sizes, estimates, errors):
+    print(f"Samples: {n:>9,} | Estimate: {est:.6f} | Abs Error: {err:.6f}")
+
+best_idx = np.argmin(errors)
+print(f"\nClosest estimate: {estimates[best_idx]:.6f} at {sample_sizes[best_idx]:,} samples")
