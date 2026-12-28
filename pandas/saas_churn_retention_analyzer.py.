@@ -1,0 +1,76 @@
+import pandas as pd
+import numpy as np
+
+data = {
+    "customer_id": ["C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10", "C11", "C12"],
+    "plan": ["Basic", "Pro", "Enterprise", "Basic", "Pro", "Basic", "Enterprise", "Pro", "Basic", "Enterprise", "Pro", "Basic"],
+    "monthly_fee": [29, 79, 249, 29, 79, 29, 249, 79, 29, 249, 79, 29],
+    "signup_date": [
+        "2025-01-15", "2025-03-10", "2024-11-01", "2025-06-20",
+        "2025-02-05", "2025-08-01", "2024-09-12", "2025-05-18",
+        "2025-07-10", "2025-01-25", "2025-04-02", "2025-09-15"
+    ],
+    "churn_date": [
+        "2025-06-15", np.nan, np.nan, "2025-10-05",
+        "2025-09-20", "2025-11-10", np.nan, np.nan,
+        np.nan, np.nan, "2025-08-15", np.nan
+    ],
+    "support_tickets": [6, 2, 1, 8, 5, 7, 2, 6, 3, 1, 9, 5],
+    "login_days_last_30": [0, 22, 26, 0, 0, 0, 24, 5, 18, 28, 0, 6]
+}
+
+df = pd.DataFrame(data)
+snapshot_date = pd.Timestamp("2026-12-01")
+
+df["signup_date"] = pd.to_datetime(df["signup_date"])
+df["churn_date"] = pd.to_datetime(df["churn_date"])
+
+df["is_churned"] = df["churn_date"].notna()
+df["end_date"] = df["churn_date"].fillna(snapshot_date)
+
+df["tenure_months"] = ((df["end_date"] - df["signup_date"]).dt.days / 30.44).round(1)
+df["lifetime_revenue"] = (df["tenure_months"] * df["monthly_fee"]).round(2)
+
+plan_summary = df.groupby("plan").agg(
+    total_customers=("customer_id", "count"),
+    churned_customers=("is_churned", "sum"),
+    churn_rate_pct=("is_churned", lambda x: (x.mean() * 100).round(2)),
+    avg_tenure_months=("tenure_months", "mean"),
+    avg_tickets=("support_tickets", "mean")
+).reset_index()
+
+active_mrr = df[~df["is_churned"]].groupby("plan")["monthly_fee"].sum().reset_index(name="active_mrr")
+plan_summary = plan_summary.merge(active_mrr, on="plan", how="left").fillna(0)
+plan_summary["avg_tenure_months"] = plan_summary["avg_tenure_months"].round(1)
+plan_summary["avg_tickets"] = plan_summary["avg_tickets"].round(1)
+
+df["ticket_band"] = pd.cut(
+    df["support_tickets"],
+    bins=[0, 2, 5, float("inf")],
+    labels=["Low (1-2)", "Medium (3-5)", "High (6+)"]
+)
+
+ticket_churn_summary = df.groupby("ticket_band", observed=False).agg(
+    customers=("customer_id", "count"),
+    churn_rate_pct=("is_churned", lambda x: (x.mean() * 100).round(2)),
+    avg_lifetime_revenue=("lifetime_revenue", "mean")
+).reset_index()
+ticket_churn_summary["avg_lifetime_revenue"] = ticket_churn_summary["avg_lifetime_revenue"].round(2)
+
+at_risk_customers = df[
+    (~df["is_churned"]) &
+    (df["support_tickets"] >= 5) &
+    (df["login_days_last_30"] < 8)
+].copy()
+
+print("Customer Retention Table:")
+print(df[["customer_id", "plan", "is_churned", "tenure_months", "lifetime_revenue", "support_tickets"]])
+
+print("\nPlan-Level Churn & MRR Summary:")
+print(plan_summary)
+
+print("\nChurn Rate by Support Ticket Volume:")
+print(ticket_churn_summary)
+
+print("\nActive Accounts at High Risk of Churn:")
+print(at_risk_customers[["customer_id", "plan", "monthly_fee", "support_tickets", "login_days_last_30"]])
