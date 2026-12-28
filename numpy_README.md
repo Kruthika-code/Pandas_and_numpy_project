@@ -26,3 +26,9 @@ A progressive collection of real-world scientific computing, signal processing, 
 | **20** | Stock Portfolio Return & Volatility Analyzer | `@` (dot product), `np.mean()`, `np.std()`, `np.cumprod()` | [stock_portfolio_risk_analyzer.py](./numpy/stock_portfolio_risk_analyzer.py) |
 | **21** | Warehouse Inventory & Reorder Alert System | `np.maximum()`, `@` (dot product), `np.sum()` | [warehouse_inventory_demand_tracker.py](./numpy/warehouse_inventory_demand_tracker.py) |
 | **22** | Weekly Fitness Step & Calorie Burn Tracker | `np.sum()`, `np.mean()`, `np.argmax()`, boolean masking (`>=`) | [fitness_step_goal_tracker.py](./numpy/fitness_step_goal_tracker.py) |
+| *23* | Cosine Similarity Movie Recommender | `np.linalg.norm()` , matrix multiplication (`@`) , `np.where()` , `np.argsort()` | [cosine_similarity_recommender.py](cosine_similarity_recommender.py) |
+| *24* | Monte Carlo Pi Estimator | `np.random.default_rng()` , vectorized distance , `np.mean()` , `np.argmin()` | [monte_carlo_pi_estimator.py](monte_carlo_pi_estimator.py) |
+| *25* | Sobel 2D Edge Detector & Image Filter | `np.pad()` , `sliding_window_view()` , `np.einsum()` , gradient magnitude | [sobel_edge_detector.py](sobel_edge_detector.py) |
+| *26* | K-Means Clustering from Scratch | broadcasting , `np.linalg.norm()` , `np.argmin()` , `np.allclose()` , `np.bincount()` | [kmeans_clustering_scratch.py](kmeans_clustering_scratch.py) |
+| *27* | PCA Dimensionality Reduction from Scratch | `np.cov()` , `np.linalg.eigh()` , `np.argsort()` , `np.cumsum()` , `@` | [pca_dimensionality_reduction.py](pca_dimensionality_reduction.py) |
+| *28* | Multiple Linear Regression (Gradient Descent) | z-score scaling , `np.c_[]` , vectorized gradients , `np.linalg.inv()` , $R^2$ score | [linear_regression_gradient_descent.py](linear_regression_gradient_descent.py) |
