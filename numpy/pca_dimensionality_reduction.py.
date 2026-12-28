@@ -1,0 +1,43 @@
+import numpy as np
+
+rng = np.random.default_rng(7)
+
+n_samples = 60
+f1 = rng.normal(50, 10, n_samples)
+f2 = f1 * 0.8 + rng.normal(0, 3, n_samples)
+f3 = f1 * -0.5 + rng.normal(20, 4, n_samples)
+f4 = rng.normal(100, 15, n_samples)
+
+X = np.column_stack([f1, f2, f3, f4])
+feature_names = ["Feature_A", "Feature_B", "Feature_C", "Feature_D"]
+
+X_mean = np.mean(X, axis=0)
+X_centered = X - X_mean
+
+cov_matrix = np.cov(X_centered, rowvar=False)
+
+eigenvalues, eigenvectors = np.linalg.eigh(cov_matrix)
+
+sorted_idx = np.argsort(eigenvalues)[::-1]
+eigenvalues = eigenvalues[sorted_idx]
+eigenvectors = eigenvectors[:, sorted_idx]
+
+explained_variance_ratio = eigenvalues / np.sum(eigenvalues)
+cumulative_variance = np.cumsum(explained_variance_ratio)
+
+n_components = 2
+top_components = eigenvectors[:, :n_components]
+X_reduced = X_centered @ top_components
+
+print("Covariance Matrix:")
+print(np.round(cov_matrix, 2))
+
+print("\nExplained Variance Ratio per Principal Component:")
+for i, (var, cum_var) in enumerate(zip(explained_variance_ratio, cumulative_variance), start=1):
+    print(f"PC{i}: {var * 100:.2f}% (Cumulative: {cum_var * 100:.2f}%)")
+
+print(f"\nOriginal shape: {X.shape}")
+print(f"Reduced shape:  {X_reduced.shape}")
+
+print("\nFirst 5 Projected Samples (PC1, PC2):")
+print(np.round(X_reduced[:5], 3))
